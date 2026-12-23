@@ -38,12 +38,12 @@ def _query_api():
         "order_by": "start",
         "limit": "500",
         "start__gte": contests_start_time_string,
-        "username": clist_username,
-        "api_key": clist_api_key
     }
 
+    headers = {"Authorization": f"ApiKey {clist_username}:{clist_api_key}"}
+
     try:
-        resp = requests.get(URL_BASE, params=param)
+        resp = requests.get(URL_BASE, params=param, headers=headers, timeout=30)
         if resp.status_code != 200:
             raise ClistApiError
         return resp.json()['objects']
